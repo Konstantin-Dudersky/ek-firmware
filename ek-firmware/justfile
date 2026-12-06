@@ -1,0 +1,43 @@
+set positional-arguments
+
+# Компилирование всех прошивок
+compile_all:
+    nu scripts/compile.nu EK-DR-BLDC-v000200 info
+    nu scripts/compile.nu EK-IO-AIT-v000100 info
+    nu scripts/compile.nu EK-IO-AIW-v000100 info
+
+# Подключение к консоли ESP
+monitor:
+    espflash monitor
+
+# Модуль EK-DR-BLDC-v0.2.0
+EK-DR-BLDC-v000200 level:
+    nu scripts/compile.nu $0 {{level}}
+    nu scripts/load.nu $0
+
+
+# Модуль EK-DR-StepA-v0.2.0
+EK-DR-StepA-v000200 level:
+    nu scripts/compile.nu $0 {{level}}
+    nu scripts/load.nu $0
+
+
+# Модуль EK-IO-AIT-v0.1.0
+EK-IO-AIT-v000100 level:
+    nu scripts/compile.nu $0 {{level}}
+    nu scripts/load.nu $0
+
+# Модуль EK-IF-I2C-v0.2.0 (временно, как шаблон)
+EK-IF-I2C-v000200 level:
+    nu scripts/compile.nu $0 {{level}}
+    nu scripts/load.nu $0
+
+# Модуль EK-IO-AIW-v0.1.0
+EK-IO-AIW-v000100 level:
+    nu scripts/compile.nu $0 {{level}}
+    nu scripts/load.nu $0
+
+# Модуль EK-IO-RQ-v0.2.0
+EK-IO-RQ-v000200 level:
+    nu scripts/compile.nu $0 {{level}}
+    nu scripts/load.nu $0
